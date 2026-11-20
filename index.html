@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SplitSmart helps friends share expenses and calculate fair settlements.">
+    <meta name="theme-color" content="#15803d">
+    <title>SplitSmart | Fair expense splitting</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: Inter, system-ui, Arial, sans-serif;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(
+                180deg,
+                #e7f6ee 0%,
+                #edf8f2 65%,
+                #ffffff 100%
+            );
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+<!-- NAVIGATION -->
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+
+        <a href="#" class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-xl bg-brand-700 text-white font-bold flex items-center justify-center text-lg">
+                S
+            </div>
+
+            <span class="text-2xl font-extrabold text-slate-900">
+                SplitSmart<span class="text-brand-600">.</span>
+            </span>
+        </a>
+
+        <nav class="flex items-center gap-5">
+            <a href="#how-it-works"
+               class="hidden sm:block text-sm text-slate-600 hover:text-brand-700">
+                How it works
+            </a>
+
+            <a href="#app"
+               class="text-sm font-semibold text-white bg-brand-700 hover:bg-brand-800 px-4 py-2.5 rounded-lg">
+                Launch Workspace →
+            </a>
+        </nav>
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero-gradient px-4 py-20 md:py-28 text-center">
+
+    <div class="max-w-4xl mx-auto">
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-brand-200 text-brand-800 text-sm mb-6">
+            ✨ Simple expense sharing for everyone
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 leading-tight">
+            Good times.
+            <span class="text-brand-600">Fair splits.</span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            Trips, dinners and shared plans are better together.
+            Track expenses, skip the manual maths and settle up without awkward conversations.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+
+            <a href="#app"
+               class="px-7 py-3.5 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-xl shadow-sm">
+                Get Started Free →
+            </a>
+
+            <a href="#how-it-works"
+               class="px-7 py-3.5 bg-white text-slate-700 font-semibold rounded-xl border border-slate-200">
+                How It Works
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="py-12 px-4 bg-white border-b border-slate-100">
+
+    <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+
+        <div>
+            <div class="text-3xl mb-3">👥</div>
+            <h3 class="font-bold text-slate-900">Create your group</h3>
+            <p class="text-sm text-slate-500 mt-2">Add friends who share expenses.</p>
+        </div>
+
+        <div>
+            <div class="text-3xl mb-3">💸</div>
+            <h3 class="font-bold text-slate-900">Add expenses</h3>
+            <p class="text-sm text-slate-500 mt-2">Record who paid and how much.</p>
+        </div>
+
+        <div>
+            <div class="text-3xl mb-3">⚖️</div>
+            <h3 class="font-bold text-slate-900">Settle up</h3>
+            <p class="text-sm text-slate-500 mt-2">See exactly who owes whom.</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- MAIN APP -->
+<main id="app" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-14">
+
+    <div class="mb-9">
+        <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-1 text-sm font-bold text-brand-800 bg-brand-100 rounded-md">
+                Your
+            </span>
+
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">
+                Expense Space 👋
+            </h2>
+        </div>
+
+        <p class="text-slate-500">
+            Add your friends, record expenses and let SplitSmart do the maths.
+        </p>
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Total Group Spend
+            </p>
+
+            <p id="stat-total-spend" class="text-3xl font-extrabold text-slate-900 mt-2">
+                ₹0.00
+            </p>
+
+            <p id="stat-expense-count" class="text-xs text-slate-400 mt-1">
+                0 expenses recorded
+            </p>
+        </div>
+
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Active Members
+            </p>
+
+            <p id="stat-member-count" class="text-3xl font-extrabold text-slate-900 mt-2">
+                0
+            </p>
+
+            <p class="text-xs text-slate-400 mt-1">
+                People in your group
+            </p>
+        </div>
+
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Unsettled Amount
+            </p>
+
+            <p id="stat-unsettled" class="text-3xl font-extrabold text-amber-600 mt-2">
+                ₹0.00
+            </p>
+
+            <p id="stat-transfer-count" class="text-xs text-slate-400 mt-1">
+                0 transfers needed
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN DASHBOARD GRID -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+
+        <!-- GROUP MEMBERS -->
+        <section class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+
+            <div class="flex items-center justify-between mb-5">
+
+                <h3 class="text-lg font-bold text-slate-900">
+                    👥 Your Group
+                </h3>
+
+                <span id="badge-count"
+                      class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
+                    0 members
+                </span>
+
+            </div>
+
+
+            <form id="add-member-form" class="mb-5 flex gap-2">
+
+                <input
+                    id="member-name-input"
+                    type="text"
+                    placeholder="Add friend's name..."
+                    maxlength="40"
+                    required
+                    class="min-w-0 flex-1 text-sm rounded-xl border border-slate-300 px-3 py-3 focus:ring-2 focus:ring-brand-500 outline-none"
+                >
+
+                <button
+                    type="submit"
+                    class="px-4 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold">
+                    + Add
+                </button>
+
+            </form>
+
+
+            <div id="members-list" class="space-y-3">
+
+                <p class="text-sm text-slate-400 text-center py-5">
+                    No members yet. Add your first friend!
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPENSES AND SETTLEMENT -->
+        <div class="lg:col-span-8 space-y-7">
+
+
+            <!-- ADD EXPENSE -->
+            <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
+
+                <div class="flex items-center justify-between mb-6">
+
+                    <h3 class="text-lg font-bold text-slate-900">
+                        💸 Add an Expense
+                    </h3>
+
+                    <span class="text-xs font-medium text-brand-700 bg-brand-50 px-3 py-1 rounded-full">
+                        Equal Split
+                    </span>
+
+                </div>
+
+
+                <!-- CATEGORY BUTTONS -->
+                <div class="mb-5">
+
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+                        Quick Category
+                    </label>
+
+                    <div class="flex flex-wrap gap-2">
+
+                        <button type="button" data-category="Dining"
+                            class="category-btn px-3 py-2 text-xs rounded-lg bg-brand-50 text-brand-800 border border-brand-200">
+                            🍱 Dining
+                        </button>
+
+                        <button type="button" data-category="Groceries"
+                            class="category-btn px-3 py-2 text-xs rounded-lg bg-slate-50 text-slate-700 border border-slate-200">
+                            🛒 Groceries
+                        </button>
+
+                        <button type="button" data-category="Transport"
+                            class="category-btn px-3 py-2 text-xs rounded-lg bg-slate-50 text-slate-700 border border-slate-200">
+                            🚕 Transport
+                        </button>
+
+                        <button type="button" data-category="Cafe"
+                            class="category-btn px-3 py-2 text-xs rounded-lg bg-slate-50 text-slate-700 border border-slate-200">
+                            ☕ Cafe
+                        </button>
+
+                    </div>
+                </div>
+
+
+                <form id="expense-form" class="space-y-5">
+
+                    <div>
+
+                        <label for="expense-desc"
+                               class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                            Description
+                        </label>
+
+                        <input
+                            id="expense-desc"
+                            type="text"
+                            placeholder="e.g. Dinner, groceries, cab"
+                            maxlength="100"
+                            required
+                            class="w-full text-sm rounded-xl border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-brand-500 outline-none"
+                        >
+
+                    </div>
+
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <div>
+
+                            <label for="expense-amount"
+                                   class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                                Amount (₹)
+                            </label>
+
+                            <input
+                                id="expense-amount"
+                                type="number"
+                                min="0.01"
+                                step="0.01"
+                                placeholder="0.00"
+                                required
+                                class="w-full text-sm rounded-xl border border-slate-300 px-4 py-3 focus:ring-2 focus:ring-brand-500 outline-none"
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label for="expense-paid-by"
+                                   class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">
+                                Paid By
+                            </label>
+
+                            <select
+                                id="expense-paid-by"
+                                required
+                                class="w-full text-sm rounded-xl border border-slate-300 px-4 py-3 bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+
+                                <option value="">Select member</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="p-4 rounded-xl bg-brand-50 border border-brand-100">
+
+                        <p class="text-sm font-semibold text-brand-800">
+                            ✓ Equal split among all members
+                        </p>
+
+                        <p class="text-xs text-brand-700 mt-1">
+                            Every expense is shared equally by everyone in your group.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="w-full sm:w-auto px-7 py-3 bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm rounded-xl">
+                        Add Expense +
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- EXPENSE HISTORY -->
+            <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
+
+                <div class="flex items-center justify-between mb-5">
+
+                    <h3 class="text-lg font-bold text-slate-900">
+                        🧾 Recent Expenses
+                    </h3>
+
+                    <span id="expense-count"
+                          class="text-xs text-slate-400">
+                        0 entries
+                    </span>
+
+                </div>
+
+                <div id="expenses-list" class="space-y-3">
+
+                    <p class="text-sm text-slate-400 text-center py-6">
+                        No expenses yet. Add your first one!
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- SETTLEMENT -->
+            <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7">
+
+                <div class="flex items-center justify-between mb-5">
+
+                    <h3 class="text-lg font-bold text-slate-900">
+                        ⚖️ Suggested Settlement
+                    </h3>
+
+                    <span id="settlement-status"
+                          class="text-xs font-semibold text-brand-700 bg-brand-50 px-3 py-1 rounded-full">
+                        All clear
+                    </span>
+
+                </div>
+
+                <div id="settlement-container" class="space-y-3">
+
+                    <p class="text-sm text-slate-400 text-center py-6">
+                        Your settlements will appear here.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="mt-auto border-t border-slate-200 bg-white py-7">
+
+    <div class="max-w-6xl mx-auto px-4 text-center text-sm text-slate-500">
+
+        <p>
+            <strong class="text-slate-900">SplitSmart.</strong>
+            Split fairly, enjoy fully. ❤️
+        </p>
+
+        <p class="mt-2 text-xs">
+            Your group expenses stay saved on this device.
+            © 2026 SplitSmart.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
