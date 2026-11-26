@@ -4,7 +4,7 @@
 const DB_URL = "db.php";
 let members = [];
 let expenses = [];
-let backendMode = null;
+let backendMode = location.hostname.endsWith(".vercel.app") ? "browser" : null;
 
 async function apiRequest(action, data = {}) {
     if (backendMode === "browser") {
