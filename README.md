@@ -1,90 +1,74 @@
 # SplitSmart
 
-### Simple expense sharing for trips, dinners, and shared plans
+### Good times. Fair splits.
 
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E.svg?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
-[![HTML](https://img.shields.io/badge/HTML-5-E34F26.svg?logo=html5&logoColor=white)](https://developer.mozilla.org/docs/Web/HTML)
+[![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4.svg?logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-8%2B-4479A1.svg?logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC.svg?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
 
-> Add group members, record shared expenses, and calculate fair settlements without manual maths or awkward conversations.
+> Add friends, track shared expenses, and get a simple settlement plan.
 
-## Contents
+## What it does
 
-- [Overview](#overview)
-- [Features](#features)
-- [How It Works](#how-it-works)
-- [Getting Started](#getting-started)
-- [Project Structure](#project-structure)
-- [Calculation Method](#calculation-method)
-
-## Overview
-
-**SplitSmart** is a lightweight browser app for groups that share expenses. It uses no backend and saves the current group, expense history, and suggested payments in browser `localStorage`.
-
-The app works as a simple static project and can be opened directly or hosted on GitHub Pages, Vercel, or Netlify.
+SplitSmart is a lightweight expense-sharing app for groups. Add members, record who paid, split costs equally, and see suggested transfers that settle balances with fewer payments.
 
 ## Features
 
 | Feature | Description |
 | :--- | :--- |
-| Group members | Add and remove people participating in a shared expense group. |
-| Expense tracking | Record descriptions, amounts, payers, and quick expense categories. |
-| Automatic balances | Calculates each member's share and overall group spend. |
-| Settlement suggestions | Produces a short list of transfers to clear all balances. |
-| Accurate currency math | Stores and calculates rupees using whole paise. |
-| Browser persistence | Keeps members and expenses saved on the current device. |
-| Responsive interface | Works on desktop, tablet, and mobile screens. |
+| Group members | Add and remove people from a shared group. |
+| Expense tracking | Record expense details, amounts, and who paid. |
+| Fair split | Calculates each person's share in whole paise. |
+| Settlement plan | Matches who owes with who should receive money. |
+| MySQL storage | Saves shared data through the PHP API when available. |
+| Static hosting fallback | Uses this browser's local storage when the PHP API is unavailable. |
+| Responsive UI | Works on mobile, tablet, and desktop. |
 
-## How It Works
-
-```text
-Add group members
-        ↓
-Add expenses and payer
-        ↓
-Split the total equally
-        ↓
-Calculate balances
-        ↓
-Show suggested transfers
-```
-
-## Getting Started
-
-### Run locally
-
-1. Clone the repository.
-2. Open `index.html` in a browser.
-
-No build step or package installation is required.
-
-### Optional local server
-
-```bash
-python3 -m http.server 5500
-```
-
-Then open:
+## How it works
 
 ```text
-http://localhost:5500
+Add group members → Record expenses → Split equally → Settle up
 ```
 
-## Project Structure
+## Run with PHP and MySQL
+
+1. Install a local PHP/MySQL stack such as XAMPP.
+2. Create the database and tables by importing [`schema.sql`](schema.sql) into MySQL.
+3. Place this project folder inside the PHP server's web root (for example, `htdocs`).
+4. Configure the database with environment variables if your local MySQL settings differ from the defaults:
+
+   ```text
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_NAME=splitsmart_db
+   DB_USER=root
+   DB_PASSWORD=
+   ```
+
+5. Start Apache and MySQL, then open the project through the local PHP server, for example:
+
+   ```text
+   http://localhost/split-smart/
+   ```
+
+## Deploy the static app
+
+The interface can be deployed to Vercel as a static site. Since Vercel does not run this PHP endpoint, it automatically saves data in the visitor's browser instead. Browser-stored data is local to that browser and is not shared across devices.
+
+Pushing to the connected GitHub repository triggers a Vercel deployment. `db.php` is excluded from Vercel's static output.
+
+## Project files
 
 ```text
 split-smart/
-├── index.html
-├── script.js
-├── README.md
-└── .gitignore
+├── index.html    # App interface
+├── script.js     # Expense calculations and storage
+├── db.php        # Optional PHP/MySQL API
+├── schema.sql    # MySQL tables
+└── README.md
 ```
 
-## Calculation Method
+## Privacy
 
-- Every expense is split equally among active members.
-- The app stores money in whole paise to reduce floating-point errors.
-- Remaining paise are distributed consistently across members.
-- Debtors are matched with creditors to reduce the number of settlements.
-- Saved data belongs only to the current browser and device.
+Local-storage mode keeps data in the current browser. MySQL mode stores group data in the configured database. Do not expose a database account with unnecessary privileges.
